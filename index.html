@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ST Skin - Your booking system, explained</title>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F0EB;--card:#FFFDF9;--ink:#3B3229;--soft:#6B5D50;--rust:#B7634B;--sage:#7C8B6F;--line:#E4DDD3;--blush:#F3E6DF;--mist:#EEF1EA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Karla,system-ui,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:28px 18px 80px}
+.eyebrow{color:var(--sage);text-transform:uppercase;letter-spacing:1.4px;font-size:13px;font-weight:700;margin:0 0 8px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:40px;line-height:1.1;margin:0 0 12px}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:30px;line-height:1.15;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:19px;color:var(--soft);max-width:640px}
+section{margin:44px 0 0}
+.answer{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--rust);border-radius:14px;padding:22px 22px 12px;margin-top:22px}
+.answer ul{margin:4px 0 10px;padding-left:20px}
+.answer li{margin-bottom:8px}
+
+/* the picture */
+.flow{display:grid;grid-template-columns:1fr;gap:0;margin-top:18px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;gap:16px;align-items:flex-start}
+.num{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:#fff}
+.ghl .num{background:var(--rust)} .tim .num{background:var(--sage)} .zap .num{background:#A08C78} .cl .num{background:var(--ink)}
+.ghl{background:var(--blush)} .tim{background:var(--mist)}
+.stage h3{margin:2px 0 4px;font-size:20px}
+.stage .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:14px}
+.arrow{display:flex;justify-content:center;align-items:center;height:42px;color:var(--soft);font-size:14px;gap:8px}
+.arrow::before{content:"";display:block;width:2px;height:100%;background:var(--line)}
+.arrow span{background:var(--bg);padding:0 6px}
+
+/* journey */
+.journey{list-style:none;margin:18px 0 0;padding:0;counter-reset:j}
+.journey li{position:relative;padding:0 0 18px 46px;counter-increment:j}
+.journey li::before{content:counter(j);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--card);border:2px solid var(--rust);color:var(--rust);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.journey li::after{content:"";position:absolute;left:15px;top:32px;bottom:2px;width:2px;background:var(--line)}
+.journey li:last-child::after{display:none}
+.journey .where{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.w-ghl{background:var(--blush);color:var(--rust)} .w-tim{background:var(--mist);color:#55644A} .w-cl{background:#E9E4DE;color:var(--ink)}
+
+/* what lives where */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.box{border-radius:14px;padding:18px 20px;border:1px solid var(--line)}
+.box h3{margin:0 0 8px;font-size:18px}
+.box ul{margin:0;padding-left:18px} .box li{margin-bottom:6px}
+.box.ghl{background:var(--blush)} .box.tim{background:var(--mist)}
+
+/* options carousel */
+.carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:16px;-webkit-overflow-scrolling:touch}
+.opt{flex:0 0 86%;max-width:420px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.opt h3{margin:0 0 2px;font-size:21px}
+.opt .verdict{font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:12px}
+.v-keep{color:#55644A} .v-look{color:var(--rust)} .v-no{color:var(--soft)}
+.opt .row{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.opt .row b{font-weight:700;flex:none;width:112px;color:var(--soft)}
+.hint{font-size:14px;color:var(--soft);text-align:center}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:2px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--rust)}
+
+.qs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:14px}
+.qs ol{margin:0;padding-left:20px} .qs li{margin-bottom:8px}
+.sign{margin-top:40px;font-size:19px}
+.small{font-size:13px;color:var(--soft);margin-top:28px}
+@media (max-width:620px){
+  h1{font-size:32px} h2{font-size:26px} body{font-size:16px}
+  .split{grid-template-columns:1fr}
+  .stage{padding:16px}
+}
+@media (min-width:900px){.opt{flex-basis:46%}}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">For Leelah · ST Skin</p>
+  <h1>Your booking system, explained</h1>
+  <p class="lead">You asked whether there's a booking system that connects better than Timely. I looked again at every option. Here's what I recommend, and a picture of how it all works together.</p>
+
+  <div class="answer">
+    <h2>The short answer</h2>
+    <ul>
+      <li><i>Stay on Timely.</i> It already handles your packs, DMK stock, notes and photos, and your team knows it.</li>
+      <li><i>Let GoHighLevel do all your marketing.</i> Enquiries, texts, missed calls, reviews and follow-ups all live there. Podium can go.</li>
+      <li><i>Just one connection between them.</i> Not dozens of Zapier links. One.</li>
+      <li><i>Claude fills the gap.</i> Each week it tells you who's due back, and you approve the messages.</li>
+    </ul>
+    <p>No booking system made for skin clinics connects perfectly yet. This setup gives you the most for the least fuss, and nothing has to move.</p>
+  </div>
+
+  <section>
+    <h2>How it fits together</h2>
+    <p>Four parts. Each one has one job.</p>
+    <div class="flow">
+      <div class="stage ghl">
+        <div class="num">1</div>
+        <div>
+          <span class="tag">GoHighLevel · the front door</span>
+          <h3>Every new enquiry lands here</h3>
+          <p>Wherever someone finds you, their message comes into one inbox, and the follow-up starts on its own.</p>
+          <div class="chips"><span>Ads</span><span>Website chat</span><span>Enquiry forms</span><span>Texts</span><span>Missed calls</span><span>Google reviews</span><span>Follow-ups</span></div>
+        </div>
+      </div>
+      <div class="arrow"><span>sends your Timely booking link</span></div>
+      <div class="stage tim">
+        <div class="num">2</div>
+        <div>
+          <span class="tag">Timely · your clinic</span>
+          <h3>Clients book and are looked after here</h3>
+          <p>Everything clinical stays exactly where it is today.</p>
+          <div class="chips"><span>Diary</span><span>Treatment packs</span><span>DMK stock</span><span>Client notes</span><span>Photos</span><span>Consent forms</span><span>Reminders</span><span>Aftercare</span></div>
+        </div>
+      </div>
+      <div class="arrow"><span>one connection back</span></div>
+      <div class="stage zap">
+        <div class="num">3</div>
+        <div>
+          <span class="tag">The one link</span>
+          <h3>New clients appear in GoHighLevel by themselves</h3>
+          <p>When someone new is added in Timely, they show up in GoHighLevel too, so the right welcome messages start. Only their name and contact details pass across. Notes and photos never leave Timely.</p>
+        </div>
+      </div>
+      <div class="arrow"><span>every week</span></div>
+      <div class="stage cl">
+        <div class="num">4</div>
+        <div>
+          <span class="tag">Claude · your weekly list</span>
+          <h3>Who's due back, ready for you to approve</h3>
+          <p>Claude reads a quick weekly export from Timely and gives you a list with the messages already written. You tick yes, and GoHighLevel sends them.</p>
+          <div class="chips"><span>Due to rebook</span><span>Packs about to expire</span><span>Haven't been back in a while</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A new client's journey</h2>
+    <ol class="journey">
+      <li>She sees your ad or your Instagram and sends you a message.<span class="where w-ghl">GoHighLevel</span></li>
+      <li>She gets a warm reply straight away, with your booking link.<span class="where w-ghl">GoHighLevel</span></li>
+      <li>She books her skin consult.<span class="where w-tim">Timely</span></li>
+      <li>She's added to GoHighLevel by herself, and her welcome messages start.<span class="where w-ghl">GoHighLevel</span></li>
+      <li>Her treatment, notes, photos, reminders and aftercare.<span class="where w-tim">Timely</span></li>
+      <li>Weeks later, she's on your list as due back. You approve her message.<span class="where w-cl">Claude</span></li>
+      <li>She gets a friendly text inviting her back, and rebooks.<span class="where w-ghl">GoHighLevel</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What lives where</h2>
+    <div class="split">
+      <div class="box ghl">
+        <h3>GoHighLevel</h3>
+        <ul>
+          <li>All your enquiries in one inbox</li>
+          <li>Texts and missed-call replies</li>
+          <li>Ads and enquiry forms</li>
+          <li>Google reviews</li>
+          <li>Follow-ups and newsletters</li>
+        </ul>
+      </div>
+      <div class="box tim">
+        <h3>Timely</h3>
+        <ul>
+          <li>Your diary and bookings</li>
+          <li>Treatment packs and DMK stock</li>
+          <li>Client notes, photos and consent</li>
+          <li>Appointment reminders</li>
+          <li>Aftercare messages</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The other options I checked</h2>
+    <p>Swipe through. Each one has something good, and each one has a catch.</p>
+    <div class="carousel" id="car">
+      <div class="opt">
+        <h3>Timely</h3>
+        <div class="verdict v-keep">What we recommend</div>
+        <div class="row"><b>Good</b><span>Handles packs, DMK stock, notes and photos. Your team already knows it.</span></div>
+        <div class="row"><b>The catch</b><span>Only new clients pass across to GoHighLevel, not bookings. Claude's weekly list covers that.</span></div>
+        <div class="row"><b>Moving</b><span>Nothing to move.</span></div>
+      </div>
+      <div class="opt">
+        <h3>Pabau</h3>
+        <div class="verdict v-look">Worth a demo if you want to switch</div>
+        <div class="row"><b>Good</b><span>Made for skin clinics. Connects to GoHighLevel by itself, and bookings show up there too.</span></div>
+        <div class="row"><b>The catch</b><span>I found no sign your client data would be stored in Australia. Ask them to confirm in writing.</span></div>
+        <div class="row"><b>Moving</b><span>Everything comes across from Timely: clients, notes, photos and packs.</span></div>
+      </div>
+      <div class="opt">
+        <h3>Halaxy</h3>
+        <div class="verdict v-no">Not the right fit</div>
+        <div class="row"><b>Good</b><span>Great for Medicare billing, telehealth and allied health practices. Data kept in Australia.</span></div>
+        <div class="row"><b>The catch</b><span>Not built for skin clinics. It doesn't track treatment packs or memberships the way you need.</span></div>
+        <div class="row"><b>Moving</b><span>Everything comes across from Timely.</span></div>
+      </div>
+      <div class="opt">
+        <h3>Cliniko</h3>
+        <div class="verdict v-no">Not the right fit</div>
+        <div class="row"><b>Good</b><span>Australian, with data kept in Australia. Strong clinical notes.</span></div>
+        <div class="row"><b>The catch</b><span>Built for physio clinics. I couldn't confirm it does treatment packs with expiry dates.</span></div>
+        <div class="row"><b>Moving</b><span>Everything comes across from Timely.</span></div>
+      </div>
+      <div class="opt">
+        <h3>GoHighLevel on its own</h3>
+        <div class="verdict v-no">Not the right fit</div>
+        <div class="row"><b>Good</b><span>Everything in one place, with rooms, machines and add-ons.</span></div>
+        <div class="row"><b>The catch</b><span>No place for client notes, photos or consent. Those must stay in a clinic system.</span></div>
+        <div class="row"><b>Moving</b><span>Your diary would move. Your notes would still need a home.</span></div>
+      </div>
+    </div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p class="hint">Swipe or scroll sideways to see all five</p>
+  </section>
+
+  <section>
+    <h2>If you'd like to see Pabau</h2>
+    <p>There's no rush, and nothing we're building depends on it. If you book a demo, ask them these:</p>
+    <div class="qs">
+      <ol>
+        <li>Where would ST Skin's client data be stored? Can you confirm Australia in writing?</li>
+        <li>If someone books through GoHighLevel, does it go into the Pabau diary too?</li>
+        <li>Can you show me a treatment pack with an expiry date, and my DMK stock?</li>
+        <li>What's the monthly price for my team, and what does it cost to move from Timely?</li>
+      </ol>
+    </div>
+  </section>
+
+  <p class="sign">We'll walk through all of this together in the clinic on Tuesday 5 January.<br>Kelly x</p>
+  <p class="small">Checked on 9 December 2026 from each company's own website, help pages and published connection details. Features and prices change, so please confirm anything important in a demo.</p>
+</main>
+<script>
+const car=document.getElementById('car'),dots=[...document.querySelectorAll('#dots i')];
+car.addEventListener('scroll',()=>{const w=car.querySelector('.opt').offsetWidth+14;const i=Math.min(dots.length-1,Math.round(car.scrollLeft/w));dots.forEach((d,k)=>d.classList.toggle('on',k===i));},{passive:true});
+</script>
+</body>
+</html>
